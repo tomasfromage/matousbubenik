@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matouš Bubeník — Baseball Stats, 2027 Schedule & Career</title>
+  <meta name="description" content="Official baseball hub for Matouš Bubeník — Czech National Team catcher (#21), UNC Wilmington Seahawks (#29), and Eagles Praha (#1). Verified career stats, 2027 schedule with Prague/ET times, and calendar downloads." />
+  <meta property="og:title" content="Matouš Bubeník — Baseball Profile & 2027 Schedule" />
+  <meta property="og:description" content="Stats, 2027 UNCW & Team Czechia schedule (with Prague CET/CEST conversion), and career milestones." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://matousbubenik.com" />
+  <meta name="robots" content="noindex, nofollow" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1622'/%3E%3Cpath d='M32 10 L54 32 L32 54 L10 32 Z' fill='none' stroke='%23007070' stroke-width='4'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Arial Narrow, sans-serif' font-weight='700' font-size='22' fill='%23ffffff'%3E29%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="site-locked">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("mb_gate_v1") === "1e8a43b5de120f5b19fac9f15e5312f42d47be864b69fb52220e3327de75a112") {
+          document.body.classList.remove("site-locked");
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Password Gate -->
+  <div id="auth-gate" class="auth-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="gate-card">
+      <svg class="gate-diamond" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M32 6 L58 32 L32 58 L6 32 Z" stroke="#008f8f" stroke-width="2" />
+        <polygon points="32,52 28,48 28,44 36,44 36,48" fill="#c8102e" stroke="#ffffff" stroke-width="1" />
+        <text x="32" y="34" text-anchor="middle" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="700" font-size="18" fill="#ffffff">29</text>
+      </svg>
+      <div class="gate-domain">MATOUSBUBENIK.COM</div>
+      <h1 class="gate-title" id="gate-title">Matouš Bubeník</h1>
+      <form id="gate-form" class="gate-form" autocomplete="off">
+        <label for="gate-input" class="gate-label">Password / Heslo</label>
+        <input
+          id="gate-input"
+          class="gate-input"
+          type="password"
+          placeholder="••••••••••"
+          autocapitalize="none"
+          autocorrect="off"
+          spellcheck="false"
+          required
+          autofocus
+        />
+        <button type="submit" class="gate-submit">Enter / Vstoupit</button>
+        <div id="gate-error" class="gate-error" role="alert" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-name">Mat</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#top" data-i18n="navOverview">Overview</a>
+        <a href="#stats" data-i18n="navStats">Stats</a>
+        <a href="#schedule" data-i18n="navSchedule">2027 Schedule</a>
+        <a href="#moments" data-i18n="navHighlights">Moments</a>
+        <a href="#articles" data-i18n="navArticles">Press</a>
+        <a href="#career" data-i18n="navTimeline">Career</a>
+        <a href="#links" data-i18n="navLinks">Follow Live</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="segmented" role="group" aria-label="Language">
+          <button type="button" id="lang-en" class="active">EN</button>
+          <button type="button" id="lang-cs">CZ</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Stadium Masthead -->
+  <section id="top" class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="heroEyebrow">PRAGUE ↔ WILMINGTON</span>
+          </div>
+
+          <h1 class="hero-name">Matouš Bubeník</h1>
+
+          <div class="hero-jerseys" id="hero-jerseys"></div>
+
+          <p class="hero-bio" data-i18n="heroBio"></p>
+
+          <div class="hero-actions">
+            <a href="#schedule" class="btn btn-primary" data-i18n="btnFullSchedule">2027 Game Calendar</a>
+            <a id="hero-instagram" href="https://www.instagram.com/buben._1/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-dark">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+              <span id="hero-instagram-handle">@buben._1</span>
+            </a>
+          </div>
+
+          <div class="countdown-box" aria-live="polite">
+            <div>
+              <div class="countdown-label" data-i18n="countdownLabel">NEXT SCHEDULED FIRST PITCH</div>
+              <div class="countdown-sub" id="countdown-matchup" data-i18n="countdownSub">UNCW Opening Day · vs. Radford · Brooks Field</div>
+            </div>
+            <div class="countdown-digits">
+              <div class="cd-unit"><span class="cd-num" id="cd-days">--</span><span class="cd-lbl" data-i18n="days">DAYS</span></div>
+              <div class="cd-unit"><span class="cd-num" id="cd-hrs">--</span><span class="cd-lbl" data-i18n="hrs">HRS</span></div>
+              <div class="cd-unit"><span class="cd-num" id="cd-min">--</span><span class="cd-lbl" data-i18n="min">MIN</span></div>
+              <div class="cd-unit"><span class="cd-num" id="cd-sec">--</span><span class="cd-lbl" data-i18n="sec">SEC</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vitals & Baseball Identity Card -->
+        <aside class="vitals-card">
+          <div class="vitals-visual" id="vitals-visual">
+            <div class="diamond-emblem">
+              <div class="emblem-number">
+                #29
+                <span id="emblem-subtitle">C · R/R · 6'3"</span>
+              </div>
+              <svg class="diamond-svg" viewBox="0 0 140 140" fill="none" aria-hidden="true">
+                <!-- Minimalist architectural baseball diamond schematic -->
+                <path d="M70 16 L124 70 L70 124 L16 70 Z" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" />
+                <path d="M70 28 L112 70 L70 112 L28 70 Z" stroke="#008f8f" stroke-width="2" />
+                <!-- Pitcher's mound -->
+                <circle cx="70" cy="70" r="6" fill="rgba(255,255,255,0.12)" stroke="#6fd3d3" stroke-width="1.5" />
+                <!-- Bases -->
+                <rect x="66" y="24" width="8" height="8" transform="rotate(45 70 28)" fill="#ffffff" />
+                <rect x="108" y="66" width="8" height="8" transform="rotate(45 112 70)" fill="#ffffff" />
+                <rect x="24" y="66" width="8" height="8" transform="rotate(45 28 70)" fill="#ffffff" />
+                <!-- Home plate highlighted in crimson (catcher's office) -->
+                <polygon points="70,119 64,113 64,107 76,107 76,113" fill="#c8102e" stroke="#ffffff" stroke-width="1.4" />
+                <circle cx="70" cy="113" r="14" stroke="rgba(200,16,46,0.45)" stroke-width="1.5" stroke-dasharray="3 3" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="vitals-body">
+            <h2 class="vitals-heading" data-i18n="vitalsTitle">Player Vitals</h2>
+            <dl class="vitals-list" id="vitals-list"></dl>
+
+            <div class="walkup-card">
+              <div class="walkup-label" data-i18n="walkupLabel">TOKYO DOME WALK-UP</div>
+              <div class="walkup-song">„Obyčejný muž“ — Petr Spálený</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Scoreboard Headline Stat Strip -->
+      <div class="scoreboard-strip" id="scoreboard-strip"></div>
+    </div>
+  </section>
+
+  <!-- Statistics Section -->
+  <section id="stats" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow" data-i18n="statsEyebrow">CAREER &amp; SEASON STATS</div>
+          <h2 class="section-title" data-i18n="statsTitle">Statistics</h2>
+          <p class="section-sub" data-i18n="statsSub"></p>
+        </div>
+
+        <div class="filter-bar" id="stats-filters" role="group" aria-label="Filter statistics by level">
+          <button type="button" class="pill-btn active" data-stat-filter="all" data-i18n="filterAll">All Levels</button>
+          <button type="button" class="pill-btn" data-stat-filter="ncaa" data-i18n="filterNcaa">UNCW (NCAA D1)</button>
+          <button type="button" class="pill-btn" data-stat-filter="international" data-i18n="filterIntl">Team Czechia</button>
+          <button type="button" class="pill-btn" data-stat-filter="extraliga" data-i18n="filterExtra">Czech Extraliga</button>
+        </div>
+      </div>
+
+      <!-- Batting Table -->
+      <div class="panel">
+        <div class="panel-header">
+          <h3 class="panel-title" data-i18n="battingHeading">Batting Stats</h3>
+          <span class="badge badge-neutral">R/R · C / 1B</span>
+        </div>
+        <div class="table-wrap">
+          <table class="stat-table">
+            <thead>
+              <tr>
+                <th class="left">Yr</th>
+                <th class="left">Team / Event</th>
+                <th>G</th>
+                <th>GS</th>
+                <th>AB</th>
+                <th>R</th>
+                <th>H</th>
+                <th>2B</th>
+                <th>HR</th>
+                <th>RBI</th>
+                <th>BB</th>
+                <th>SO</th>
+                <th>AVG</th>
+                <th>OBP</th>
+                <th>SLG</th>
+                <th>OPS</th>
+              </tr>
+            </thead>
+            <tbody id="batting-tbody"></tbody>
+          </table>
+        </div>
+        <div class="table-footer-bar">
+          <span data-i18n="extraligaFooter">Official ČBA Extraliga Career Totals (2023–2026):</span>
+          <div class="table-footer-metrics">
+            <span>G: <strong>65</strong></span>
+            <span>AVG: <strong>.285</strong></span>
+            <span>OBP: <strong>.355</strong></span>
+            <span>OPS: <strong>.828</strong></span>
+            <span>FLD%: <strong>.985</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Secondary Row: Visual Chart + Fielding -->
+      <div class="stats-secondary-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title" data-i18n="chartHeading">Slash Line &amp; OPS Comparison</h3>
+            <span class="badge badge-teal">OPS Scale · 1.000</span>
+          </div>
+          <div class="chart-body" id="ops-chart"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h3 class="panel-title" data-i18n="fieldingHeading">Fielding Stats</h3>
+            <span class="badge badge-navy">C / IF</span>
+          </div>
+          <div class="table-wrap">
+            <table class="stat-table">
+              <thead>
+                <tr>
+                  <th class="left">Yr</th>
+                  <th class="left">Team</th>
+                  <th>TC</th>
+                  <th>PO</th>
+                  <th>A</th>
+                  <th>E</th>
+                  <th>FLD%</th>
+                </tr>
+              </thead>
+              <tbody id="fielding-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scouting & Tool Snapshot Full-Width Bar -->
+      <div class="panel" style="margin-top:22px;">
+        <div class="panel-header">
+          <h3 class="panel-title" data-i18n="scoutingHeading">Scouting &amp; Tool Snapshot</h3>
+          <span class="badge badge-neutral">Perfect Game · NCAA · ČBA</span>
+        </div>
+        <div class="scouting-grid" id="scouting-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2027 Schedule & Calendar Section -->
+  <section id="schedule" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow" data-i18n="schedEyebrow">GAME DAY TRACKER</div>
+          <h2 class="section-title" data-i18n="schedTitle">2027 Schedule &amp; Calendar</h2>
+          <p class="section-sub" data-i18n="schedSub"></p>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <!-- Time Zone Switcher (Prague vs Wilmington) -->
+          <div class="segmented segmented-light" role="group" aria-label="Time Zone">
+            <button type="button" id="tz-prague" class="active" data-i18n="tzPrague">Prague (CET/CEST)</button>
+            <button type="button" id="tz-wilmington" data-i18n="tzWilmington">Wilmington (ET)</button>
+          </div>
+          <!-- View Mode Switcher -->
+          <div class="segmented segmented-light" role="group" aria-label="Calendar View">
+            <button type="button" id="view-list" class="active" data-i18n="viewList">Schedule List</button>
+            <button type="button" id="view-cal" data-i18n="viewCalendar">Month Grid</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="schedule-controls">
+        <div class="filter-bar" id="schedule-filters">
+          <button type="button" class="pill-btn active" data-sched-filter="all" data-i18n="schedFilterAll">All Events</button>
+          <button type="button" class="pill-btn" data-sched-filter="uncw-all" data-i18n="schedFilterUncw">UNCW All</button>
+          <button type="button" class="pill-btn" data-sched-filter="caa" data-i18n="schedFilterCaa">CAA Conf</button>
+          <button type="button" class="pill-btn" data-sched-filter="home" data-i18n="schedFilterHome">Brooks Field</button>
+          <button type="button" class="pill-btn" data-sched-filter="czech" data-i18n="schedFilterCzech">Czechia / Intl</button>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <select id="month-filter" class="month-select" aria-label="Filter by month">
+            <option value="all" data-i18n="monthAll">All Months</option>
+            <option value="2">Feb 2027</option>
+            <option value="3">Mar 2027</option>
+            <option value="4">Apr 2027</option>
+            <option value="5">May 2027</option>
+            <option value="8">Aug 2027</option>
+            <option value="9">Sep 2027</option>
+          </select>
+          <button type="button" class="btn btn-outline-light" id="btn-export-filtered-ics" data-i18n="exportFiltered">Export Shown (.ics)</button>
+        </div>
+      </div>
+
+      <!-- Schedule List Panel -->
+      <div class="panel" id="schedule-list-panel">
+        <div class="table-wrap">
+          <table class="stat-table schedule-table">
+            <thead>
+              <tr>
+                <th class="left" data-i18n="thDate">Date</th>
+                <th class="left" data-i18n="thTime">First Pitch</th>
+                <th class="left" data-i18n="thMatchup">Matchup / Event</th>
+                <th class="left" data-i18n="thVenue">Ballpark / City</th>
+                <th class="left" data-i18n="thComp">Stage</th>
+                <th data-i18n="thCal">Cal</th>
+              </tr>
+            </thead>
+            <tbody id="schedule-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Monthly Calendar Grid Panel -->
+      <div class="panel hidden" id="schedule-calendar-panel">
+        <div class="calendar-nav">
+          <div class="cal-month-title" id="cal-month-title">February 2027</div>
+          <div class="cal-month-tabs" id="cal-month-tabs"></div>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Signature Moments -->
+  <section id="moments" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow" data-i18n="momentsEyebrow">BOX SCORE MILESTONES</div>
+          <h2 class="section-title" data-i18n="momentsTitle">Signature Moments</h2>
+          <p class="section-sub" data-i18n="momentsSub"></p>
+        </div>
+      </div>
+      <div class="moments-grid" id="moments-grid"></div>
+    </div>
+  </section>
+
+  <!-- Articles & Press Coverage -->
+  <section id="articles" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow" data-i18n="articlesEyebrow">IN THE MEDIA</div>
+          <h2 class="section-title" data-i18n="articlesTitle">Articles &amp; Coverage</h2>
+          <p class="section-sub" data-i18n="articlesSub"></p>
+        </div>
+      </div>
+      <div class="articles-grid" id="articles-grid"></div>
+    </div>
+  </section>
+
+  <!-- Career Timeline -->
+  <section id="career" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow" data-i18n="timelineEyebrow">PATH TO THE PLATE</div>
+          <h2 class="section-title" data-i18n="timelineTitle">Career Progression</h2>
+        </div>
+      </div>
+      <div class="timeline-list" id="timeline-list"></div>
+    </div>
+  </section>
+
+  <!-- Live Links Directory -->
+  <section id="links" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow" data-i18n="linksEyebrow">GAME DAY DIRECTORY</div>
+          <h2 class="section-title" data-i18n="linksTitle">Live Stats, Box Scores &amp; Official Profiles</h2>
+          <p class="section-sub" data-i18n="linksSub"></p>
+        </div>
+      </div>
+      <div class="links-grid" id="links-grid"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">MATOUSBUBENIK.COM</div>
+      <a id="footer-instagram" href="https://www.instagram.com/buben._1/" target="_blank" rel="noopener noreferrer" class="footer-ig-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+        <span id="footer-instagram-handle">Instagram · @buben._1</span>
+      </a>
+    </div>
+  </footer>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

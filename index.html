@@ -16,7 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1622'/%3E%3Cpath d='M32 10 L54 32 L32 54 L10 32 Z' fill='none' stroke='%23007070' stroke-width='4'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='Arial Narrow, sans-serif' font-weight='700' font-size='22' fill='%23ffffff'%3E29%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=2" />
 </head>
 <body class="site-locked">
   <script>
@@ -82,6 +82,16 @@
         </div>
       </div>
     </div>
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <div class="container mobile-nav-inner">
+        <a href="#stats" data-i18n="navStats">Stats</a>
+        <a href="#schedule" data-i18n="navSchedule">2027 Schedule</a>
+        <a href="#moments" data-i18n="navHighlights">Moments</a>
+        <a href="#articles" data-i18n="navArticles">Press</a>
+        <a href="#career" data-i18n="navTimeline">Career</a>
+        <a href="#links" data-i18n="navLinks">Follow Live</a>
+      </div>
+    </nav>
   </header>
 
   <!-- Hero Stadium Masthead -->
@@ -190,10 +200,13 @@
       <div class="panel">
         <div class="panel-header">
           <h3 class="panel-title" data-i18n="battingHeading">Batting Stats</h3>
-          <span class="badge badge-neutral">R/R · C / 1B</span>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="mobile-scroll-hint" data-i18n="swipeTable">← Swipe →</span>
+            <span class="badge badge-neutral">R/R · C / 1B</span>
+          </div>
         </div>
         <div class="table-wrap">
-          <table class="stat-table">
+          <table class="stat-table batting-table">
             <thead>
               <tr>
                 <th class="left">Yr</th>
@@ -245,7 +258,7 @@
             <span class="badge badge-navy">C / IF</span>
           </div>
           <div class="table-wrap">
-            <table class="stat-table">
+            <table class="stat-table fielding-table">
               <thead>
                 <tr>
                   <th class="left">Yr</th>
@@ -344,10 +357,15 @@
       <!-- Monthly Calendar Grid Panel -->
       <div class="panel hidden" id="schedule-calendar-panel">
         <div class="calendar-nav">
-          <div class="cal-month-title" id="cal-month-title">February 2027</div>
+          <div class="cal-title-row">
+            <div class="cal-month-title" id="cal-month-title">February 2027</div>
+            <span class="mobile-scroll-hint" data-i18n="swipeCal">← Swipe week →</span>
+          </div>
           <div class="cal-month-tabs" id="cal-month-tabs"></div>
         </div>
-        <div class="cal-grid" id="cal-grid"></div>
+        <div class="cal-scroll-wrap">
+          <div class="cal-grid" id="cal-grid"></div>
+        </div>
       </div>
     </div>
   </section>
@@ -422,7 +440,7 @@
     </div>
   </footer>
 
-  <script src="./data.js"></script>
-  <script src="./app.js"></script>
+  <script src="./data.js?v=2"></script>
+  <script src="./app.js?v=2"></script>
 </body>
 </html>

@@ -438,9 +438,13 @@
         const slash = `${c.avg.toFixed(3).slice(1)} / ${c.obp.toFixed(3).slice(1)} / ${c.slg.toFixed(3).slice(1)}`;
         return `
         <div class="chart-row">
-          <div class="chart-lbl">${c.label}</div>
+          <div class="chart-meta-mobile">
+            <span class="chart-lbl">${c.label}</span>
+            <span class="chart-slash-mobile">${slash}</span>
+            <span class="chart-val-mobile">${c.ops.toFixed(3).slice(1)}</span>
+          </div>
           <div class="chart-track">
-            <div class="chart-bar-ops ${c.tone}" style="width:${pct}%">${slash}</div>
+            <div class="chart-bar-ops ${c.tone}" style="width:${pct}%"><span class="chart-bar-text">${slash}</span></div>
           </div>
           <div class="chart-val">${c.ops.toFixed(3).slice(1)}</div>
         </div>`;
@@ -509,12 +513,12 @@
 
         return `
         <tr>
-          <td class="left num" style="font-weight:600;">${fmt.dateStr}${rolloverHtml}</td>
-          <td class="left num">${fmt.timeStr}</td>
-          <td class="left matchup-cell">${prefix}<span class="matchup-name">${ev.opponent}</span></td>
-          <td class="left" style="color:var(--ink-secondary);">${ev.venue}</td>
-          <td class="left"><span class="badge ${compBadge}">${ev.tag}</span></td>
-          <td><button type="button" class="ics-mini-btn" data-ics-id="${ev.id}" title="Add to calendar">+ .ics</button></td>
+          <td class="left num col-date" style="font-weight:600;">${fmt.dateStr}${rolloverHtml}</td>
+          <td class="left num col-time">${fmt.timeStr}</td>
+          <td class="left matchup-cell col-matchup">${prefix}<span class="matchup-name">${ev.opponent}</span></td>
+          <td class="left col-venue" style="color:var(--ink-secondary);">${ev.venue}</td>
+          <td class="left col-comp"><span class="badge ${compBadge}">${ev.tag}</span></td>
+          <td class="col-cal"><button type="button" class="ics-mini-btn" data-ics-id="${ev.id}" title="Add to calendar">+ .ics</button></td>
         </tr>`;
       })
       .join("");

@@ -156,6 +156,53 @@ button {
   color: #fff;
 }
 
+.mobile-nav {
+  display: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(8, 17, 27, 0.96);
+}
+
+.mobile-nav-inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 9px 0;
+}
+
+.mobile-nav-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.mobile-nav a {
+  flex-shrink: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-on-dark-muted);
+  white-space: nowrap;
+  padding: 2px 0;
+}
+
+.mobile-nav a:hover,
+.mobile-nav a:active {
+  color: #ffffff;
+}
+
+section[id] {
+  scroll-margin-top: 72px;
+}
+
+.mobile-scroll-hint {
+  display: none;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--accent-teal);
+  letter-spacing: 0.03em;
+}
+
 .header-controls {
   display: flex;
   align-items: center;
@@ -731,6 +778,7 @@ button {
 .table-wrap {
   width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .stat-table {
@@ -864,6 +912,19 @@ button {
   align-items: center;
   gap: 12px;
   margin-bottom: 13px;
+}
+
+.chart-meta-mobile {
+  display: contents;
+}
+
+.chart-slash-mobile,
+.chart-val-mobile {
+  display: none;
+}
+
+.chart-bar-text {
+  white-space: nowrap;
 }
 
 .chart-row:last-child {
@@ -1034,10 +1095,23 @@ button {
   letter-spacing: 0.04em;
 }
 
+.cal-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
 .cal-month-tabs {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+}
+
+.cal-scroll-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .cal-grid {
@@ -1524,7 +1598,7 @@ body.site-locked .auth-gate {
   background: rgba(8, 16, 26, 0.72);
   color: #ffffff;
   font-family: var(--font-mono);
-  font-size: 15px;
+  font-size: 16px;
   outline: none;
   transition: border-color 0.16s ease, box-shadow 0.16s ease;
 }
@@ -1589,16 +1663,179 @@ body.site-locked .auth-gate {
 
 @media (max-width: 720px) {
   .main-nav { display: none; }
-  .hero { padding: 36px 0 32px; }
+  .mobile-nav { display: block; }
+  section[id] { scroll-margin-top: 108px; }
+  .header-inner { height: 56px; }
+  .hero { padding: 32px 0 28px; }
+  .section { padding: 46px 0; }
+  .mobile-scroll-hint { display: inline-block; }
+
   .moments-grid,
   .articles-grid,
   .timeline-list,
   .links-grid { grid-template-columns: 1fr; }
   .footer-right { align-items: flex-start; }
-  .cal-cell { min-height: 76px; padding: 5px; }
-  .cal-event-chip { font-size: 10px; padding: 3px 4px; }
+
   .scoreboard-strip { grid-template-columns: 1fr 1fr; }
+  .score-cell { padding: 14px 14px; }
   .score-val { font-size: 32px; }
   .countdown-digits { width: 100%; justify-content: space-between; }
   .cd-unit { flex: 1; min-width: 0; }
+
+  /* OPS Chart: stack cleanly so slash-line text never clips inside narrow bars */
+  .chart-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    margin-bottom: 15px;
+  }
+  .chart-meta-mobile {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .chart-slash-mobile {
+    display: inline;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-muted);
+    margin-left: auto;
+  }
+  .chart-val-mobile {
+    display: inline;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink-primary);
+    min-width: 36px;
+    text-align: right;
+  }
+  .chart-val,
+  .chart-bar-text {
+    display: none;
+  }
+  .chart-track {
+    height: 12px;
+  }
+
+  /* Batting table: keep team notes compact so stat columns peek in immediately */
+  .batting-table tbody td:nth-child(2) {
+    white-space: normal;
+    min-width: 158px;
+    max-width: 190px;
+  }
+  .batting-table .team-main .badge {
+    margin-left: 0 !important;
+    margin-top: 3px;
+    display: inline-flex;
+  }
+  .batting-table th,
+  .batting-table td {
+    padding: 9px 8px;
+    font-size: 12px;
+  }
+
+  /* Fielding table: compact padding so all 7 columns including FLD% fit on 360px+ with zero scroll */
+  .fielding-table th,
+  .fielding-table td {
+    padding: 9px 5px;
+    font-size: 11.5px;
+  }
+  .fielding-table tbody td:nth-child(2) {
+    white-space: normal;
+    min-width: 96px;
+  }
+  .fielding-table .team-sub {
+    font-size: 10px;
+  }
+
+  /* 2027 Schedule List -> native-style mobile game cards (zero horizontal scroll) */
+  .schedule-table thead {
+    display: none;
+  }
+  .schedule-table,
+  .schedule-table tbody {
+    display: block;
+    width: 100%;
+  }
+  .schedule-table tbody tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "date time"
+      "matchup comp"
+      "venue cal";
+    gap: 4px 10px;
+    padding: 13px 14px;
+    border-bottom: 1px solid #e7e3d8;
+    align-items: center;
+  }
+  .schedule-table tbody tr:last-child {
+    border-bottom: none;
+  }
+  .schedule-table tbody td {
+    display: block;
+    padding: 0;
+    border: none;
+    white-space: normal;
+    text-align: left !important;
+    min-width: 0;
+  }
+  .schedule-table td.col-date {
+    grid-area: date;
+    font-size: 12px;
+    color: var(--ink-secondary);
+  }
+  .schedule-table td.col-time {
+    grid-area: time;
+    text-align: right !important;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent-teal);
+    white-space: nowrap;
+  }
+  .schedule-table td.col-matchup {
+    grid-area: matchup;
+    font-size: 15px;
+    margin-top: 2px;
+  }
+  .schedule-table td.col-comp {
+    grid-area: comp;
+    text-align: right !important;
+    margin-top: 2px;
+  }
+  .schedule-table td.col-venue {
+    grid-area: venue;
+    font-size: 12px;
+    color: var(--ink-muted) !important;
+  }
+  .schedule-table td.col-cal {
+    grid-area: cal;
+    text-align: right !important;
+  }
+
+  /* Monthly Calendar Grid: clean stacked header + scrollable 7-day grid */
+  .calendar-nav {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .cal-month-title {
+    font-size: 22px;
+    white-space: nowrap;
+  }
+  .cal-grid {
+    min-width: 680px;
+  }
+  .cal-cell {
+    min-height: 86px;
+    padding: 6px;
+  }
+  .cal-event-chip {
+    font-size: 10.5px;
+    padding: 4px 5px;
+  }
+  .link-url {
+    overflow-wrap: anywhere;
+  }
 }

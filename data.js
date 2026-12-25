@@ -418,7 +418,7 @@ window.PLAYER_DATA = {
         en: "Official WBSC U-23 Baseball World Cup game report covering Bubeník's clutch 6th-inning two-run homer in Nicaragua to lift Czechia 5–4.",
         cs: "Oficiální report WBSC z MS U23 v Nikaragui o Matoušově vítězném dvoubodovém homerunu v 6. směně proti Velké Británii (5:4)."
       },
-      url: "https://www.wbsc.org/en/events/2026-u23-baseball-world-cup/news/matous-bubeniks-two-run-homer-secures-czechia-win-over-great-britain",
+      url: "https://www.wbsc.org/en/news/wbsc-u-23-baseball-world-cup-2026-presented-by-raxus-game-report-46-czechia-great-britain",
       accent: "crimson"
     },
     {
@@ -442,7 +442,7 @@ window.PLAYER_DATA = {
         en: "Czech sports feature from Tokyo Dome profiling Bubeník's World Baseball Classic run and his walk-up song tribute to his grandfather.",
         cs: "Reportáž z Tokia o startu Matouše Bubeníka na World Baseball Classic, fandění rodiny a nástupové písni dědečka Petra Spáleného."
       },
-      url: "https://isport.blesk.cz/clanek/ostatni-sport-baseball/428284/bubenik-baseballista-s-rodokmenem-mama-wolfova-fandi-v-tokiu-co-deda-petr-spaleny.html",
+      url: "https://isport.blesk.cz/clanek/ostatni-dalsi-sporty-baseball/473041/bubenik-baseballista-s-rodokmenem-mama-wolfova-fandi-v-tokiu-co-deda-petr-spaleny.html",
       accent: "crimson"
     },
     {
@@ -454,7 +454,7 @@ window.PLAYER_DATA = {
         en: "Recap of the inaugural Czech Baseball All-Star Game in Olomouc, where Team Czechia won 6–4 and Bubeník was named MVP.",
         cs: "Ohlédnutí za historicky prvním českým Utkáním hvězd v Olomouci, kde reprezentace zvítězila 6:4 a Matouš získal cenu MVP."
       },
-      url: "https://www.sport.cz/clanek/ostatni-sporty-baseballova-reprezentace-porazila-v-utkani-hvezd-vyber-extraligy-5034633",
+      url: "https://www.sport.cz/clanek/ostatni-baseballova-reprezentace-porazila-v-utkani-hvezd-vyber-extraligy-5246359",
       accent: "navy"
     },
     {
@@ -466,7 +466,7 @@ window.PLAYER_DATA = {
         en: "Club interview with Eagles Praha catcher Matouš Bubeník previewing Extraliga series action against Hroši Brno.",
         cs: "Klubový rozhovor s Matoušem Bubeníkem před extraligovou sérií Eagles Praha proti Hrochům Brno."
       },
-      url: "https://eagles.cz/clanek-853-matous-bubenik-si-veri-na-serii-s-hrochy",
+      url: "https://www.eagles.cz/c/matous-bubenik-si-veri-na-serii-s-hrochy-853",
       accent: "navy"
     },
     {
@@ -478,7 +478,7 @@ window.PLAYER_DATA = {
         en: "Baseball America's player database entry tracking Bubeník's collegiate and international trajectory.",
         cs: "Profil Matouše Bubeníka v databázi prestižního amerického magazínu Baseball America."
       },
-      url: "https://www.baseballamerica.com/players/199049/matous-bubenik/",
+      url: "https://www.baseballamerica.com/players/1709878-matous-bubenik/",
       accent: "teal"
     }
   ],
@@ -495,14 +495,14 @@ window.PLAYER_DATA = {
       name: "UNCW Player Bio (#29)",
       category: { en: "Official Bio", cs: "Oficiální profil" },
       desc: { en: "Official NCAA Division I roster bio, game-by-game logs, and season notes.", cs: "Oficiální univerzitní profil, přehled zápasů a statistiky sezóny." },
-      url: "https://uncwsports.com/sports/baseball/roster/matous-bubenik/14107",
+      url: "https://uncwsports.com/sports/baseball/roster/matous-bubenik/9622",
       badge: "NCAA D1"
     },
     {
-      name: "D1Baseball — UNCW",
+      name: "D1Baseball — Player Profile",
       category: { en: "College Analytics", cs: "Univerzitní statistiky" },
-      desc: { en: "Detailed Division I batting splits, strikeout rates, and CAA standings.", cs: "Podrobné D1 statistiky, K% a tabulky konference CAA." },
-      url: "https://d1baseball.com/team/uncw/",
+      desc: { en: "Detailed Division I batting splits, strikeout rates, and game stats for Matouš.", cs: "Podrobné D1 statistiky, K% a pálkařské přehledy Matouše Bubeníka." },
+      url: "https://d1baseball.com/player/1791262/",
       badge: "D1"
     },
     {
@@ -513,17 +513,17 @@ window.PLAYER_DATA = {
       badge: "B-REF"
     },
     {
-      name: "Baseball.cz (ČBA)",
+      name: "Baseball.cz (ČBA Stats)",
       category: { en: "Czech Baseball", cs: "Český baseball" },
-      desc: { en: "Czech Baseball Association official Extraliga & national team statistics.", cs: "Oficiální statistiky Extraligy a české reprezentace (ČBA)." },
-      url: "https://www.baseball.cz/",
+      desc: { en: "Official Czech Baseball Association Extraliga player statistics for Matouš.", cs: "Oficiální profil a statistiky Matouše Bubeníka v Extralize (ČBA)." },
+      url: "https://stats.baseball.cz/cs/events/extraliga-2026/teams/43159/players/739240",
       badge: "ČBA"
     },
     {
-      name: "WBSC / WBSC Europe",
+      name: "WBSC Europe",
       category: { en: "International", cs: "Mezinárodní" },
-      desc: { en: "World Baseball Softball Confederation tournament hubs & live play-by-play.", cs: "Oficiální portál MS U23, Mistrovství Evropy a světových turnajů." },
-      url: "https://www.wbsceurope.org/",
+      desc: { en: "WBSC Europe tournament hubs & live play-by-play for 2027 EuroBaseball & U-23.", cs: "Oficiální portál ME 2027, ME U23 a evropských reprezentačních turnajů." },
+      url: "https://www.wbsceurope.org/en",
       badge: "WBSC"
     }
   ],
